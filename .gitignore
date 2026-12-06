@@ -25,3 +25,6 @@ dist-ssr
 
 # Eski sürüm yedekleri (yalnızca yerelde kalsın)
 _yedek
+
+# Sohbette paylaşılan önizleme görselleri (projenin parçası değil)
+Claude outputs

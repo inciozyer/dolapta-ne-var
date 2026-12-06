@@ -4,6 +4,9 @@ import type { RecipeCategory } from '../types';
 export const CATEGORY_OVERRIDES: Record<string, RecipeCategory> = {
   sutlac: 'Tatlı',
   krep: 'Tatlı',
+  'coban-salata': 'Salata',
+  cacik: 'Salata',
+  'havuc-tarator': 'Salata',
 };
 
 /** İlk iki tarif paketi için püf noktaları (yeni tarifler kendi içinde taşır). */

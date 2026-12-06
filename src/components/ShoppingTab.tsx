@@ -3,6 +3,7 @@ import type { FormEvent } from 'react';
 import { Check, PackageCheck, Plus, Share2, Trash2 } from 'lucide-react';
 import { itemIcon } from '../data/pantry';
 import { useNudge } from '../hooks/useNudge';
+import { formatQty } from '../units';
 import type { ShoppingItem } from '../types';
 import { Doodle } from './Doodle';
 
@@ -82,7 +83,10 @@ export function ShoppingTab({ items, onAdd, onToggle, onDelete, onClearChecked, 
                     {item.checked && <Check size={14} strokeWidth={3} />}
                   </span>
                   <Doodle name={itemIcon(item.name)} size={30} />
-                  <span className="shop-name">{item.name}</span>
+                  <span className="shop-text">
+                    <span className="shop-name">{item.name}</span>
+                    {item.qty !== undefined && item.unit && <span className="shop-qty">{formatQty(item.qty, item.unit)}</span>}
+                  </span>
                 </button>
                 <button
                   type="button"

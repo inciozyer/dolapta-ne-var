@@ -1,5 +1,5 @@
 import { memo } from 'react';
-import { Clock, Heart } from 'lucide-react';
+import { Clock, Heart, Star } from 'lucide-react';
 import type { RecipeMatch } from '../types';
 import { RecipeArt } from './RecipeArt';
 
@@ -7,10 +7,11 @@ interface Props {
   match: RecipeMatch;
   isFavorite: boolean;
   cookCount: number;
+  rating?: number;
   onOpen: (id: string) => void;
 }
 
-export const RecipeCard = memo(function RecipeCard({ match, isFavorite, cookCount, onOpen }: Props) {
+export const RecipeCard = memo(function RecipeCard({ match, isFavorite, cookCount, rating, onOpen }: Props) {
   const { recipe, percentage } = match;
   const missing = match.missing.filter((m) => !m.optional).length;
 
@@ -33,6 +34,11 @@ export const RecipeCard = memo(function RecipeCard({ match, isFavorite, cookCoun
         <p className="card-meta">
           <Clock size={13} /> {recipe.prepTimeMinutes} dk · {recipe.difficulty}
           {cookCount > 0 && <> · {cookCount}×</>}
+          {rating ? (
+            <span className="card-rating">
+              <Star size={12} fill="currentColor" /> {rating}
+            </span>
+          ) : null}
         </p>
         <div className="match-bar" aria-label={`%${percentage} uyum`}>
           <span style={{ width: `${percentage}%` }} />

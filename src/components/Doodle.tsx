@@ -45,6 +45,39 @@ const steam = (
   </g>
 );
 
+
+/** Sıkma şişe (ketçap, mayonez, hardal) */
+const squeeze = (body: string, cap: string, label = P.white) => (
+  <g>
+    <path d="M29 4 h6 l1 6 h-8Z" fill={cap} />
+    <path d="M24 10 H40 L42 16 H22Z" fill={cap} />
+    <path d="M22 16 H42 Q48 20 48 30 V52 Q48 57 43 57 H21 Q16 57 16 52 V30 Q16 20 22 16Z" fill={body} />
+    <rect x="21" y="30" width="22" height="16" rx="5" fill={label} />
+    {face(32, 37, 0.8)}
+  </g>
+);
+
+/** Cam şişe (nar ekşisi, soya sosu, sirke) */
+const glassBottle = (liquid: string, cap: string, label = P.cream) => (
+  <g>
+    <rect x="27" y="5" width="10" height="7" rx="2" fill={cap} />
+    <path d="M28 12 V22 Q19 26 19 35 V53 Q19 57 23 57 H41 Q45 57 45 53 V35 Q45 26 36 22 V12Z" fill={liquid} />
+    <rect x="22" y="36" width="20" height="14" rx="4" fill={label} />
+    <path d="M23 30 q1 -3 4 -4" stroke={P.white} strokeWidth={2} opacity={0.6} />
+    {face(32, 42, 0.75)}
+  </g>
+);
+
+/** Kavanoz (tahin, pekmez, biber salçası) */
+const jar = (body: string, lid: string, label = P.white) => (
+  <g>
+    <rect x="15" y="20" width="34" height="35" rx="9" fill={body} />
+    <rect x="13" y="11" width="38" height="10" rx="3.5" fill={lid} />
+    <rect x="20" y="29" width="24" height="17" rx="4" fill={label} />
+    {face(32, 36)}
+  </g>
+);
+
 const ICONS: Record<string, ReactElement> = {
   // --- Sebze & meyve ---
   tomato: (
@@ -711,6 +744,193 @@ const ICONS: Record<string, ReactElement> = {
       {face(32, 32, 0.75)}
     </g>
   ),
+  // --- Yeni sebzeler ---
+  redPepper: (
+    <g>
+      <path d="M17 27 Q14 50 29 55 Q32 57 35 55 Q50 50 47 27 Q41 20 32 25 Q23 20 17 27Z" fill={P.tomato} />
+      <path d="M25 29 q-3 10 1 20" stroke={P.white} strokeWidth={2} opacity={0.7} />
+      <path d="M32 25 q0 -8 6 -12" stroke={P.leaf} strokeWidth={3.5} />
+      {face(33, 39)}
+    </g>
+  ),
+  springOnion: (
+    <g>
+      <path d="M26 30 L22 6 M32 30 L32 4 M38 30 L44 7" stroke={P.leaf} strokeWidth={5} />
+      <path d="M26 30 L22 6 M32 30 L32 4 M38 30 L44 7" strokeWidth={1.2} opacity={0.5} />
+      <path d="M24 28 H40 V48 Q40 56 32 56 Q24 56 24 48Z" fill={P.white} />
+      <path d="M28 56 l-2 4 M32 56 v4 M36 56 l2 4" strokeWidth={1.6} />
+      {face(32, 42, 0.8)}
+    </g>
+  ),
+  broccoli: (
+    <g>
+      <path d="M26 36 L24 56 H40 L38 36Z" fill="#B8E08C" />
+      <circle cx="20" cy="28" r="9" fill="#5DB35F" />
+      <circle cx="44" cy="28" r="9" fill="#5DB35F" />
+      <circle cx="32" cy="18" r="10" fill="#6CC46F" />
+      <circle cx="32" cy="31" r="10" fill="#6CC46F" />
+      {face(32, 30, 0.85)}
+    </g>
+  ),
+  cabbage: (
+    <g>
+      <circle cx="32" cy="34" r="22" fill="#C8E6A0" />
+      <path d="M14 30 Q22 22 32 26 Q42 22 50 30" fill="none" strokeWidth={1.8} />
+      <path d="M18 44 Q24 38 32 40 Q40 38 46 44" fill="none" strokeWidth={1.8} />
+      <path d="M32 12 V20" strokeWidth={1.8} />
+      {face(32, 33)}
+    </g>
+  ),
+  peas: (
+    <g>
+      <path d="M8 40 Q14 22 34 18 Q52 15 56 24 Q50 40 30 46 Q14 50 8 40Z" fill={P.leaf} />
+      <circle cx="20" cy="36" r="5.5" fill={P.green} />
+      <circle cx="31" cy="31" r="5.5" fill={P.green} />
+      <circle cx="42" cy="26" r="5.5" fill={P.green} />
+      <path d="M56 24 q4 -4 3 -9" strokeWidth={2} />
+      {face(31, 31, 0.45)}
+    </g>
+  ),
+  corn: (
+    <g>
+      <path d="M14 46 Q8 30 22 18 L24 50Z" fill={P.leaf} />
+      <path d="M50 46 Q56 30 42 18 L40 50Z" fill={P.leaf} />
+      <path d="M22 14 Q32 4 42 14 L42 46 Q32 56 22 46Z" fill={P.yellow} />
+      <path d="M27 18 v26 M32 14 v32 M37 18 v26" strokeWidth={1.2} opacity={0.6} />
+      {face(32, 30, 0.85)}
+    </g>
+  ),
+  // --- Yeşillikler ---
+  lettuce: (
+    <g>
+      <path d="M10 40 Q6 24 18 18 Q22 8 32 10 Q42 8 46 18 Q58 24 54 40 Q50 54 32 54 Q14 54 10 40Z" fill="#A8DC9B" />
+      <path d="M16 36 Q14 26 24 24 Q28 18 34 20 Q42 20 44 28 Q50 34 46 42" fill="#C9EBB4" strokeWidth={1.8} />
+      {face(32, 38, 0.85)}
+    </g>
+  ),
+  arugula: (
+    <g>
+      <path d="M32 57 V18" strokeWidth={2.6} />
+      <path d="M32 22 Q20 16 18 8 Q28 8 32 16 M32 22 Q44 16 46 8 Q36 8 32 16" fill={P.leaf} />
+      <path d="M32 36 Q16 34 12 24 Q24 22 32 30Z M32 36 Q48 34 52 24 Q40 22 32 30Z" fill={P.leaf} />
+      <path d="M32 50 Q18 50 14 40 Q26 38 32 46Z M32 50 Q46 50 50 40 Q38 38 32 46Z" fill="#5DB35F" />
+      {face(32, 27, 0.6)}
+    </g>
+  ),
+  dill: (
+    <g>
+      <path d="M32 57 V30 M32 30 L20 14 M32 30 L44 14 M32 30 L32 10 M32 40 L22 30 M32 40 L42 30" stroke={P.leaf} strokeWidth={2.6} />
+      <circle cx="20" cy="13" r="3.5" fill={P.butter} strokeWidth={1.4} />
+      <circle cx="44" cy="13" r="3.5" fill={P.butter} strokeWidth={1.4} />
+      <circle cx="32" cy="9" r="3.5" fill={P.butter} strokeWidth={1.4} />
+      <ellipse cx="32" cy="48" rx="9" ry="7" fill={P.green} />
+      {face(32, 46, 0.6)}
+    </g>
+  ),
+  // --- Meyveler ---
+  orange: (
+    <g>
+      <circle cx="32" cy="36" r="20" fill={P.orange} />
+      <path d="M32 16 q2 -6 8 -8 q-1 6 -8 8Z" fill={P.leaf} />
+      <circle cx="22" cy="28" r="1.2" fill="#E9933F" stroke="none" />
+      <circle cx="44" cy="44" r="1.2" fill="#E9933F" stroke="none" />
+      {face(32, 36)}
+    </g>
+  ),
+  apple: (
+    <g>
+      <path d="M32 20 Q22 12 14 22 Q6 34 14 48 Q22 58 32 52 Q42 58 50 48 Q58 34 50 22 Q42 12 32 20Z" fill={P.tomato} />
+      <path d="M32 20 q0 -8 4 -12" strokeWidth={2.6} />
+      <path d="M34 14 Q42 6 48 10 Q42 16 34 14Z" fill={P.leaf} />
+      <path d="M18 28 q2 -5 6 -6" stroke={P.white} strokeWidth={2.2} opacity={0.7} />
+      {face(32, 36)}
+    </g>
+  ),
+  strawberry: (
+    <g>
+      <path d="M14 24 Q32 16 50 24 Q50 44 32 56 Q14 44 14 24Z" fill={P.tomato} />
+      <path d="M20 22 L26 14 L32 20 L38 14 L44 22 Q32 26 20 22Z" fill={P.leaf} />
+      <circle cx="22" cy="32" r="1" fill={P.butter} stroke="none" />
+      <circle cx="42" cy="32" r="1" fill={P.butter} stroke="none" />
+      <circle cx="26" cy="46" r="1" fill={P.butter} stroke="none" />
+      <circle cx="38" cy="46" r="1" fill={P.butter} stroke="none" />
+      {face(32, 34, 0.9)}
+    </g>
+  ),
+  pomegranate: (
+    <g>
+      <circle cx="32" cy="36" r="20" fill="#E0565B" />
+      <path d="M26 16 L28 10 L32 14 L36 10 L38 16Z" fill="#E0565B" />
+      <path d="M20 28 q2 -5 6 -6" stroke={P.white} strokeWidth={2.2} opacity={0.7} />
+      {face(32, 37)}
+    </g>
+  ),
+  avocado: (
+    <g>
+      <path d="M32 8 Q44 8 48 28 Q54 52 32 56 Q10 52 16 28 Q20 8 32 8Z" fill="#7FAF5B" />
+      <path d="M32 14 Q41 14 43 30 Q46 48 32 50 Q18 48 21 30 Q23 14 32 14Z" fill="#E8F2B0" strokeWidth={1.8} />
+      <circle cx="32" cy="38" r="8" fill="#B07B4F" />
+      <circle cx="29.2" cy="37" r="1.3" fill={INK} stroke="none" />
+      <circle cx="34.8" cy="37" r="1.3" fill={INK} stroke="none" />
+      <path d="M30.5 39.5 Q32 41.3 33.5 39.5" strokeWidth={1.4} />
+    </g>
+  ),
+  // --- Kiler & balık ---
+  olive: (
+    <g>
+      <path d="M36 14 Q46 6 54 10" strokeWidth={2.2} />
+      <path d="M44 12 Q52 2 58 6 Q52 14 44 12Z" fill={P.leaf} />
+      <ellipse cx="22" cy="40" rx="11" ry="14" fill="#5B4A6B" transform="rotate(-15 22 40)" />
+      <ellipse cx="42" cy="36" rx="11" ry="14" fill="#8AA556" transform="rotate(15 42 36)" />
+      <path d="M38 28 q2 -3 5 -3" stroke={P.white} strokeWidth={2} opacity={0.7} />
+      <circle cx="38.4" cy="37" r="1.4" fill={INK} stroke="none" />
+      <circle cx="45.6" cy="37" r="1.4" fill={INK} stroke="none" />
+      <path d="M40 39.6 Q42 41.6 44 39.6" strokeWidth={1.6} />
+    </g>
+  ),
+  tuna: (
+    <g>
+      <ellipse cx="32" cy="22" rx="22" ry="7" fill={P.gray} />
+      <path d="M10 22 V44 Q10 51 32 51 Q54 51 54 44 V22" fill={P.sky} />
+      <ellipse cx="32" cy="22" rx="22" ry="7" fill={P.gray} />
+      <path d="M22 36 Q30 28 40 34 L46 30 L46 42 L40 38 Q30 44 22 36Z" fill={P.white} strokeWidth={1.8} />
+      <circle cx="26" cy="35" r="1.2" fill={INK} stroke="none" />
+    </g>
+  ),
+  // --- Yemekler: salatalar ---
+  greenSalad: (
+    <g>
+      <path d="M10 32 Q14 18 24 22 Q28 12 36 18 Q46 14 50 26 Q56 28 54 32Z" fill={P.leaf} />
+      <circle cx="24" cy="27" r="5" fill={P.tomato} />
+      <circle cx="40" cy="26" r="4" fill={P.tomato} />
+      <path d="M30 22 l6 6" stroke={P.white} strokeWidth={3} />
+      <path d="M7 33 H57 Q55 54 32 56 Q9 54 7 33Z" fill={P.white} />
+      {face(32, 44)}
+    </g>
+  ),
+  fruitSalad: (
+    <g>
+      <circle cx="22" cy="26" r="7" fill={P.tomato} />
+      <path d="M30 20 Q34 12 40 16 Q40 26 30 28Z" fill={P.yellow} />
+      <circle cx="44" cy="28" r="6" fill={P.orange} />
+      <circle cx="33" cy="30" r="4" fill="#E0565B" />
+      <path d="M7 33 H57 Q55 54 32 56 Q9 54 7 33Z" fill={P.lilac} />
+      {face(32, 44)}
+    </g>
+  ),
+  // --- Soslar & sirkeler ---
+  narEksisi: glassBottle('#7A1F2B', '#2B2118', '#FFD9DC'),
+  soySauce: glassBottle('#3B2418', '#E04B3C'),
+  vinegar: glassBottle('#F2D8A0', '#8AA556'),
+  balsamic: glassBottle('#2E1A1F', '#B9A36A', '#F3E1C7'),
+  hotSauce: glassBottle('#E0453A', '#2E7D46', '#FFF2C2'),
+  ketchup: squeeze('#E0453A', '#F2F2F2'),
+  mayo: squeeze('#FFF6DF', '#6CA0DC', '#DFF0FF'),
+  mustard: squeeze('#F2C230', '#E0453A'),
+  tahini: jar('#E8C99B', '#8B5E3C'),
+  pekmez: jar('#5B2E1F', '#C98B5E', '#F3E1C7'),
+  pepperPaste: jar('#B8322A', '#E6DED5'),
+  sumac: jar('#9E2B3A', '#E6DED5', '#FFE1E8'),
   // --- Yemekler (devam) ---
   pan: (
     <g>

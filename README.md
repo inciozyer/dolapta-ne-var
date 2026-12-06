@@ -26,10 +26,11 @@ React + TypeScript + Vite ile yapıldı; internet bağlantısı olmadan da çal�
 
 ## Özellikler
 
-- **73 tarif:** 48 yemek (kolay / orta / zor), 10 tatlı, 15 içecek — Türk kahvesi, latte, dalgona, ayran, salep, limonata…
+- **92 tarif:** 47 yemek (kolay / orta / zor), 18 salata, 12 tatlı, 15 içecek — gavurdağı, kısır, piyaz, Türk kahvesi, latte, ayran, salep…
+- **Zengin malzeme listesi:** sebzeler, yeşillik ve meyveler, nar ekşisi, soya sosu, sirkeler, hardal, tahin, pekmez gibi mutfak sosları
 - **Adım adım malzeme seçimi:** kategori kategori ilerleyen sihirbaz; sonunda hemen ya da 1–2 eksikle yapabileceğin tarifler
 - **Akıllı eşleştirme:** uyum yüzdesi (isteğe bağlı malzemeler yüzdeyi düşürmez), eksik sayısı ve süreye göre sıralama
-- **Kategori sekmeleri ve filtreler:** Yemekler / Tatlılar / İçecekler; arama, "hemen yapılabilir", süre ve zorluk
+- **Kategori sekmeleri ve filtreler:** Yemekler / Salatalar / Tatlılar / İçecekler; arama, "hemen yapılabilir", süre ve zorluk
 - **Püf noktaları:** her tarifte dikkat edilmesi gerekenler
 - **Tarif detayı:** porsiyona göre ölçeklenen miktarlar, dokunarak dolabı güncelleme, paylaşma
 - **Pişirme modu:** adım adım ilerleme, kaymayan zamanlayıcı (+1 dk, sesli/titreşimli uyarı, bildirim), ekranın kararmasını engelleme
@@ -37,6 +38,15 @@ React + TypeScript + Vite ile yapıldı; internet bağlantısı olmadan da çal�
 - **Mutfağım:** bir yanda evdeki malzemeler (ekle, sil, "bitti" de), bir yanda alışveriş listesi (paylaş, alınanları dolaba aktar)
 - **Kendi tarifini ekle:** çizim, renk, kategori, malzeme, adım, zamanlayıcı ve püf noktası; düzenle veya sil
 - **Doodle ikonlar:** tüm malzeme ve tarif görselleri el çizimi tarzında, özgün SVG
+- **Haftalık yemek planı:** günlere tarif ekle, porsiyon ayarla; planın eksiklerini miktarlarıyla, aynı malzemeleri toplayarak listeye aktar
+- **Bugün ne pişirsem?:** dolaba, mevsime, favorilere, bozulmak üzere olanlara ve son pişirdiklerine göre öneri
+- **Miktarlı dolap ve son kullanma tarihi:** "6 yumurta var" bilgisi pişirdikçe azalır; bozulmak üzere olanlar ana sayfada uyarı ve tarif önerisiyle çıkar
+- **Not ve puan:** tariflere yıldız ve kişisel not; favoriler puana göre sıralanır
+- **Besin bilgisi:** porsiyon başı yaklaşık kalori ve protein (tahminidir)
+- **Pişirme modu+:** aynı anda birden çok zamanlayıcı, ek zamanlayıcı; adımları sesli okuma ve "sonraki / önceki / tekrar / başlat" sesli komutları
+- **Görsel tarif kartı:** tarifi çizimiyle birlikte Instagram/WhatsApp'a hazır bir görsel olarak paylaş
+- **Yedekleme:** tüm verileri tek dosyaya yedekle, başka cihazda geri yükle (Ayarlar)
+- **Mevsim önerileri:** ayına göre "Kış lezzetleri", "Yaz serinliği" gibi raflar
 - **Diğer:** karanlık mod, telefonun geri tuşu desteği, çevrimdışı çalışma (PWA)
 
 ## Çalıştırma
@@ -60,9 +70,15 @@ src/
     recipes.ts           malzeme kategorileri ve tarif listesinin birleşimi
     recipes-extra.ts     ev yemekleri, çorbalar, kahvaltılıklar
     recipes-more.ts      orta/zor yemekler, tatlılar, içecekler
+    recipes-salads.ts    salatalar ve soslu tarifler
     tips.ts              ilk tariflerin püf noktaları
     pantry.ts            malzeme ve tarif ikonları
-  hooks/                 useLocalStorage, useCountdown, useWakeLock, useNudge
+    nutrition.ts         yaklaşık besin değerleri
+    seasons.ts           mevsim önerileri
+  stock.ts               miktar, eksik ve tarih hesapları
+  units.ts               birim çevirileri
+  shareCard.ts           görsel tarif kartı (canvas)
+  hooks/                 useLocalStorage, useTimers, useVoice, useWakeLock, useNudge
   components/            sekmeler, kartlar, sihirbaz, detay, pişirme ve düzenleyici ekranları
     Doodle.tsx           el çizimi SVG ikon seti
 public/

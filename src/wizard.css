@@ -186,3 +186,7 @@
 .search-box.nudge { border-color: var(--brand); animation: shake 0.4s var(--ease); }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 .nudge-hint { margin-top: -10px; padding-left: 20px; font-size: 0.82rem; font-weight: 700; color: var(--brand-strong); animation: wizard-in 0.2s var(--ease); }
+.cat-tabs { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.cat-tab { padding: 10px 2px 8px; }
+.cat-tab span { font-size: 0.78rem; }
+.cat-tag.cat-Salata { background: var(--tint-butter); color: #8a6a00; }

@@ -1,7 +1,10 @@
 import { useDeferredValue, useMemo, useState } from 'react';
-import { ArrowRight, Plus, Search, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, Dices, Plus, Search, Settings, SlidersHorizontal } from 'lucide-react';
 import { itemIcon } from '../data/pantry';
-import type { Difficulty, RecipeCategory, RecipeMatch } from '../types';
+import type { Difficulty, RecipeCategory, RecipeMatch, RecipeNote } from '../types';
+import { SEASON_META, SEASONAL, seasonOf } from '../data/seasons';
+import { expiryText } from '../stock';
+import type { Expiring } from '../stock';
 import { normalize } from '../utils';
 import { Doodle } from './Doodle';
 import { RecipeCard } from './RecipeCard';
@@ -11,6 +14,10 @@ interface Props {
   matches: RecipeMatch[];
   favorites: string[];
   cookCounts: Record<string, number>;
+  notes: Record<string, RecipeNote>;
+  expiring: Expiring[];
+  onSuggest: () => void;
+  onOpenSettings: () => void;
   onOpenWizard: () => void;
   onAddRecipe: () => void;
   onClearPantry: () => void;
@@ -21,12 +28,14 @@ type TimeFilter = 'all' | 15 | 30;
 const STACK_COUNT = 5;
 const CATEGORIES: { key: RecipeCategory; label: string; icon: string }[] = [
   { key: 'Yemek', label: 'Yemekler', icon: 'pot' },
+  { key: 'Salata', label: 'Salatalar', icon: 'greenSalad' },
   { key: 'Tatlı', label: 'Tatlılar', icon: 'cake' },
   { key: 'İçecek', label: 'İçecekler', icon: 'mug' },
 ];
 const DIFFICULTIES: Difficulty[] = ['Kolay', 'Orta', 'Zor'];
 
-export function HomeTab({ pantry, matches, favorites, cookCounts, onOpenWizard, onAddRecipe, onClearPantry, onOpenRecipe }: Props) {
+export function HomeTab(props: Props) {
+  const { pantry, matches, favorites, cookCounts, notes, expiring, onOpenWizard, onAddRecipe, onClearPantry, onOpenRecipe } = props;
   const [query, setQuery] = useState('');
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('all');
   const [onlyReady, setOnlyReady] = useState(false);
@@ -57,12 +66,27 @@ export function HomeTab({ pantry, matches, favorites, cookCounts, onOpenWizard, 
   const ready = builtIn.filter((m) => m.percentage === 100);
   const rest = builtIn.filter((m) => m.percentage < 100);
 
+  const season = seasonOf();
+  const seasonMeta = SEASON_META[season];
+  const seasonal = useMemo(() => {
+    const ids = new Set(SEASONAL[season]);
+    return inCategory.filter((m) => ids.has(m.recipe.id));
+  }, [inCategory, season]);
+
+  // Bozulmak üzere olan malzemelerle yapılabilecekler (tüm kategorilerden)
+  const expiringKeys = useMemo(() => new Set(expiring.map((e) => normalize(e.name))), [expiring]);
+  const rescue = useMemo(
+    () => (expiringKeys.size ? matches.filter((m) => m.matched.some((i) => expiringKeys.has(normalize(i.name)))).slice(0, 8) : []),
+    [matches, expiringKeys],
+  );
+
   const card = (m: RecipeMatch) => (
     <RecipeCard
       key={m.recipe.id}
       match={m}
       isFavorite={favorites.includes(m.recipe.id)}
       cookCount={cookCounts[m.recipe.id] ?? 0}
+      rating={notes[m.recipe.id]?.rating}
       onOpen={onOpenRecipe}
     />
   );
@@ -74,10 +98,43 @@ export function HomeTab({ pantry, matches, favorites, cookCounts, onOpenWizard, 
           <p className="page-kicker">Merhaba!</p>
           <h1>Bugün ne pişirsek?</h1>
         </div>
-        <span className="header-badge">
+        <button type="button" className="header-badge settings-badge" onClick={props.onOpenSettings} aria-label="Ayarlar ve yedekleme">
           <Doodle name="chefHat" size={40} />
-        </span>
+          <span className="settings-dot">
+            <Settings size={13} />
+          </span>
+        </button>
       </header>
+
+      <button type="button" className="suggest-cta" onClick={props.onSuggest}>
+        <span className="suggest-cta-art">
+          <Doodle name="sparkle" size={44} />
+        </span>
+        <span className="suggest-cta-text">
+          <strong>Bugün ne pişirsem?</strong>
+          <small>Dolabına ve mevsime göre bir öneri al</small>
+        </span>
+        <Dices size={22} />
+      </button>
+
+      {expiring.length > 0 && (
+        <section className="expiry-card">
+          <div className="expiry-head">
+            <Doodle name="egg" size={34} />
+            <div>
+              <strong>Bunlar bozulmadan kullan</strong>
+              <div className="expiry-chips">
+                {expiring.map((e) => (
+                  <span key={e.name} className={e.days < 0 ? 'bad' : ''}>
+                    {e.name} · {expiryText(e.days).toLocaleLowerCase('tr-TR')}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+          {rescue.length > 0 && <div className="recipe-rail">{rescue.map(card)}</div>}
+        </section>
+      )}
 
       {/* Dolap özeti: malzeme seçimi ayrı, adım adım bir ekranda */}
       <section className="pantry-card">
@@ -176,6 +233,19 @@ export function HomeTab({ pantry, matches, favorites, cookCounts, onOpenWizard, 
           </button>
         ))}
       </div>
+
+      {!filtering && seasonal.length > 0 && (
+        <section>
+          <div className="season-head" style={{ background: seasonMeta.tint }}>
+            <Doodle name={seasonMeta.icon} size={44} />
+            <div>
+              <strong>{seasonMeta.title}</strong>
+              <small>{seasonMeta.subtitle}</small>
+            </div>
+          </div>
+          <div className="recipe-rail">{seasonal.map(card)}</div>
+        </section>
+      )}
 
       {!filtering && (
         <section>

@@ -14,9 +14,9 @@ interface Props {
   onSave: (recipe: Recipe) => void;
 }
 
-const UNITS = ['adet', 'gram', 'kilogram', 'ml', 'su bardağı', 'yemek kaşığı', 'tatlı kaşığı', 'çay kaşığı', 'diş', 'dilim', 'demet', 'tutam'];
+const UNITS = ['adet', 'gram', 'kilogram', 'ml', 'su bardağı', 'yemek kaşığı', 'tatlı kaşığı', 'çay kaşığı', 'diş', 'dilim', 'demet', 'tutam', 'paket', 'kutu'];
 const DIFFICULTIES: Difficulty[] = ['Kolay', 'Orta', 'Zor'];
-const CATEGORIES: RecipeCategory[] = ['Yemek', 'Tatlı', 'İçecek'];
+const CATEGORIES: RecipeCategory[] = ['Yemek', 'Salata', 'Tatlı', 'İçecek'];
 const KNOWN = PANTRY_CATEGORIES.flatMap((c) => c.items);
 const KNOWN_BY_KEY = new Map(KNOWN.map((i) => [normalize(i), i]));
 

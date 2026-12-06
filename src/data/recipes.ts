@@ -2,14 +2,22 @@ import type { Recipe } from '../types';
 import { EXTRA_RECIPES } from './recipes-extra';
 import { MORE_RECIPES } from './recipes-more';
 import { CATEGORY_OVERRIDES, TIPS } from './tips';
+import { SALAD_RECIPES } from './recipes-salads';
 
 /** Her evde var sayılabilecek temel malzemeler (ayarlardan kapatılabilir). */
 export const STAPLES: string[] = ['Tuz', 'Karabiber', 'Su', 'Pul Biber'];
 
 export const PANTRY_CATEGORIES: { title: string; items: string[] }[] = [
   {
-    title: 'Sebze & Meyve',
-    items: ['Domates', 'Yeşil Biber', 'Soğan', 'Sarımsak', 'Patates', 'Havuç', 'Patlıcan', 'Kabak', 'Ispanak', 'Mantar', 'Salatalık', 'Maydanoz', 'Limon', 'Muz'],
+    title: 'Sebzeler',
+    items: [
+      'Domates', 'Salatalık', 'Yeşil Biber', 'Kırmızı Biber', 'Soğan', 'Taze Soğan', 'Sarımsak', 'Patates', 'Havuç',
+      'Patlıcan', 'Kabak', 'Mantar', 'Brokoli', 'Lahana', 'Bezelye', 'Mısır',
+    ],
+  },
+  {
+    title: 'Yeşillik & Meyve',
+    items: ['Marul', 'Roka', 'Ispanak', 'Maydanoz', 'Dereotu', 'Limon', 'Portakal', 'Elma', 'Muz', 'Çilek', 'Nar', 'Avokado'],
   },
   {
     title: 'Süt Ürünleri & Yumurta',
@@ -17,15 +25,22 @@ export const PANTRY_CATEGORIES: { title: string; items: string[] }[] = [
   },
   {
     title: 'Et & Şarküteri',
-    items: ['Tavuk Göğsü', 'Kıyma', 'Kuşbaşı Et', 'Sucuk'],
+    items: ['Tavuk Göğsü', 'Kıyma', 'Kuşbaşı Et', 'Sucuk', 'Ton Balığı'],
   },
   {
     title: 'Bakliyat & Kuru Gıda',
-    items: ['Makarna', 'Şehriye', 'Pirinç', 'Pilavlık Bulgur', 'İnce Bulgur', 'Kırmızı Mercimek', 'Kuru Fasulye', 'Nohut', 'Un', 'İrmik', 'Nişasta', 'Ekmek', 'Yufka', 'Asma Yaprağı'],
+    items: ['Makarna', 'Şehriye', 'Pirinç', 'Pilavlık Bulgur', 'İnce Bulgur', 'Kırmızı Mercimek', 'Kuru Fasulye', 'Nohut', 'Un', 'İrmik', 'Nişasta', 'Ekmek', 'Yufka', 'Asma Yaprağı', 'Zeytin'],
   },
   {
     title: 'Baharat & Sos',
-    items: ['Zeytinyağı', 'Sıvı Yağ', 'Salça', 'Tuz', 'Karabiber', 'Pul Biber', 'Nane', 'Kimyon', 'Tarçın'],
+    items: ['Zeytinyağı', 'Sıvı Yağ', 'Salça', 'Tuz', 'Karabiber', 'Pul Biber', 'Nane', 'Kimyon', 'Sumak', 'Tarçın'],
+  },
+  {
+    title: 'Soslar & Sirkeler',
+    items: [
+      'Nar Ekşisi', 'Soya Sosu', 'Sirke', 'Balsamik Sirke', 'Biber Salçası', 'Hardal', 'Mayonez', 'Ketçap', 'Acı Sos',
+      'Tahin', 'Pekmez',
+    ],
   },
   {
     title: 'Tatlı Malzemeleri',
@@ -324,7 +339,7 @@ const BASE_RECIPES: Recipe[] = [
   },
 ];
 
-export const RECIPES: Recipe[] = [...BASE_RECIPES, ...EXTRA_RECIPES, ...MORE_RECIPES].map((r) => ({
+export const RECIPES: Recipe[] = [...BASE_RECIPES, ...EXTRA_RECIPES, ...MORE_RECIPES, ...SALAD_RECIPES].map((r) => ({
   ...r,
   category: r.category ?? CATEGORY_OVERRIDES[r.id] ?? 'Yemek',
   tips: r.tips ?? TIPS[r.id],

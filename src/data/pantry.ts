@@ -2,13 +2,15 @@ import type { Recipe } from '../types';
 
 /** Malzeme seçim sihirbazındaki her kategori adımının ikonu, rengi ve sorusu. */
 export const CATEGORY_META: Record<string, { icon: string; tint: string; question: string }> = {
-  'Sebze & Meyve': { icon: 'tomato', tint: 'var(--tint-peach)', question: 'Hangi sebze ve meyveler var?' },
+  Sebzeler: { icon: 'tomato', tint: 'var(--tint-peach)', question: 'Hangi sebzeler var?' },
+  'Yeşillik & Meyve': { icon: 'lettuce', tint: 'var(--tint-mint)', question: 'Yeşillik ve meyvelerden neler var?' },
   'Süt Ürünleri & Yumurta': { icon: 'milk', tint: 'var(--tint-sky)', question: 'Buzdolabında bunlardan hangileri var?' },
   'Et & Şarküteri': { icon: 'chicken', tint: 'var(--tint-rose)', question: 'Et ya da şarküteri ürünü var mı?' },
   'Bakliyat & Kuru Gıda': { icon: 'rice', tint: 'var(--tint-butter)', question: 'Kilerde neler var?' },
   'Baharat & Sos': { icon: 'salt', tint: 'var(--tint-mint)', question: 'Yağ, sos ve baharatlardan hangileri var?' },
   'Tatlı Malzemeleri': { icon: 'honey', tint: 'var(--tint-lilac)', question: 'Tatlı yapmak için neler var?' },
   'Kahve & Çay': { icon: 'cezve', tint: 'var(--tint-peach)', question: 'Kahve ve çaydan neler var?' },
+  'Soslar & Sirkeler': { icon: 'narEksisi', tint: 'var(--tint-rose)', question: 'Hangi soslar ve sirkeler var?' },
 };
 
 const ITEM_ICON: Record<string, string> = {
@@ -74,6 +76,34 @@ const ITEM_ICON: Record<string, string> = {
   'Siyah Çay': 'teaGlass',
   Salep: 'mug',
   Buz: 'ice',
+  'Kırmızı Biber': 'redPepper',
+  'Taze Soğan': 'springOnion',
+  Brokoli: 'broccoli',
+  Lahana: 'cabbage',
+  Bezelye: 'peas',
+  Mısır: 'corn',
+  Marul: 'lettuce',
+  Roka: 'arugula',
+  Dereotu: 'dill',
+  Portakal: 'orange',
+  Elma: 'apple',
+  Çilek: 'strawberry',
+  Nar: 'pomegranate',
+  Avokado: 'avocado',
+  Zeytin: 'olive',
+  'Ton Balığı': 'tuna',
+  Sumak: 'sumac',
+  'Nar Ekşisi': 'narEksisi',
+  'Soya Sosu': 'soySauce',
+  Sirke: 'vinegar',
+  'Balsamik Sirke': 'balsamic',
+  'Biber Salçası': 'pepperPaste',
+  Hardal: 'mustard',
+  Mayonez: 'mayo',
+  Ketçap: 'ketchup',
+  'Acı Sos': 'hotSauce',
+  Tahin: 'tahini',
+  Pekmez: 'pekmez',
 };
 
 /** Malzemenin doodle ikonu; tanınmayan (kullanıcının eklediği) malzemeler için sepet. */
@@ -81,7 +111,7 @@ export const itemIcon = (name: string) => ITEM_ICON[name] ?? 'basket';
 
 /** Tarif düzenleyicide seçilebilecek çizimler ve renkler. */
 export const ART_ICON_CHOICES = [
-  'pan', 'pot', 'soup', 'pastaPlate', 'rice', 'kofte', 'saladBowl', 'borek', 'manti', 'lahmacun', 'pide', 'sarma',
+  'pan', 'pot', 'soup', 'pastaPlate', 'rice', 'kofte', 'saladBowl', 'greenSalad', 'fruitSalad', 'avocado', 'tuna', 'borek', 'manti', 'lahmacun', 'pide', 'sarma',
   'pudding', 'pancake', 'cake', 'helva', 'lokma', 'bread', 'chicken', 'steak', 'egg', 'eggplant', 'mushroom', 'heart',
   'mug', 'cezve', 'teaGlass', 'icedCoffee', 'ayranGlass', 'lemonade', 'smoothie', 'banana', 'honey', 'sparkle',
 ];

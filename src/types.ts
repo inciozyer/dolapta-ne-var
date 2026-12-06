@@ -1,5 +1,5 @@
 export type Difficulty = 'Kolay' | 'Orta' | 'Zor';
-export type RecipeCategory = 'Yemek' | 'Tatlı' | 'İçecek';
+export type RecipeCategory = 'Yemek' | 'Salata' | 'Tatlı' | 'İçecek';
 
 export interface Ingredient {
   id: string;
@@ -41,6 +41,32 @@ export interface ShoppingItem {
   id: string;
   name: string;
   checked: boolean;
+  /** Biliniyorsa alınacak miktar (aynı birimdekiler toplanır). */
+  qty?: number;
+  unit?: string;
+}
+
+/** Dolaptaki bir malzemenin isteğe bağlı ayrıntıları (anahtar: normalize edilmiş ad). */
+export interface PantryMeta {
+  qty?: number;
+  unit?: string;
+  /** Son kullanma tarihi, YYYY-AA-GG. */
+  expires?: string;
+}
+
+export interface PlanEntry {
+  id: string;
+  recipeId: string;
+  servings: number;
+}
+
+/** Haftalık plan: tarih (YYYY-AA-GG) → o güne planlanan tarifler. */
+export type MealPlan = Record<string, PlanEntry[]>;
+
+export interface RecipeNote {
+  /** 1–5 yıldız */
+  rating?: number;
+  note?: string;
 }
 
 export interface RecipeMatch {
@@ -50,7 +76,7 @@ export interface RecipeMatch {
   percentage: number;
 }
 
-export type Tab = 'pantry' | 'shopping' | 'favorites';
+export type Tab = 'pantry' | 'plan' | 'shopping' | 'favorites';
 
 /** Tarayıcı geçmişinde (history.state) tutulan ekran durumu. */
 export interface ViewState {
@@ -60,6 +86,8 @@ export interface ViewState {
   wizardStep: number | null;
   /** Tarif düzenleyici açıksa: 'new' ya da düzenlenen tarifin id'si. */
   editorId: string | null;
+  /** Ayarlar (yedekleme) sayfası açık mı. */
+  settings: boolean;
 }
 
 export interface ToastData {
